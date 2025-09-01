@@ -14,34 +14,59 @@ function getHumanChoice(){
     return userChoice;
 }
 
-function playRound(humanChoice, computerChoice){
-    let humanChoiceLowCase = humanChoice.toLowerCase();
+function playGame(){
+    let humanScore = 0;
+    let computerScore = 0;
 
-    if (humanChoiceLowCase === 'rock' && computerChoice === 'paper'){
-        return 'You lose! Paper beats Rock';
-    } else if (humanChoiceLowCase === 'rock' && computerChoice === 'scissors'){
-        return 'You win! Rock beats Scissors';
-    } else if (humanChoiceLowCase === 'rock' && computerChoice === 'rock'){
-        return 'Tie! You both picked Rock';
-    } else if (humanChoiceLowCase === 'paper' && computerChoice === 'rock'){
-        return 'You win! Paper beats Rock';
-    } else if (humanChoiceLowCase === 'paper' && computerChoice === 'scissors'){
-        return 'You lose! Scissors beat Paper';
-    } else if (humanChoiceLowCase === 'paper' && computerChoice === 'paper'){
-        return 'Tie! You both picked Paper';
-    } else if (humanChoiceLowCase === 'scissors' && computerChoice === 'rock'){
-        return 'You lose! Rock beats Scissors';
-    } else if (humanChoiceLowCase === 'scissors' && computerChoice === 'paper'){
-        return 'You win! Scissors beat Paper';
+    function playRound(humanChoice, computerChoice){
+        let humanChoiceLowCase = humanChoice.toLowerCase();
+
+        if (humanChoiceLowCase === 'rock' && computerChoice === 'paper'){
+            computerScore = computerScore + 1;
+            return 'You lose! Paper beats Rock';
+        } else if (humanChoiceLowCase === 'rock' && computerChoice === 'scissors'){
+            humanScore = humanScore + 1;
+            return 'You win! Rock beats Scissors';
+        } else if (humanChoiceLowCase === 'rock' && computerChoice === 'rock'){
+            humanScore = humanScore + 1;
+            computerScore = computerScore + 1;
+            return 'Tie! You both picked Rock';
+        } else if (humanChoiceLowCase === 'paper' && computerChoice === 'rock'){
+            humanScore = humanScore + 1;
+            return 'You win! Paper beats Rock';
+        } else if (humanChoiceLowCase === 'paper' && computerChoice === 'scissors'){
+            computerScore = computerScore + 1;
+            return 'You lose! Scissors beat Paper';
+        } else if (humanChoiceLowCase === 'paper' && computerChoice === 'paper'){
+            humanScore = humanScore + 1;
+            computerScore = computerScore + 1;
+            return 'Tie! You both picked Paper';
+        } else if (humanChoiceLowCase === 'scissors' && computerChoice === 'rock'){
+            computerScore = computerScore + 1;
+            return 'You lose! Rock beats Scissors';
+        } else if (humanChoiceLowCase === 'scissors' && computerChoice === 'paper'){
+            humanScore = humanScore + 1;
+            return 'You win! Scissors beat Paper';
+        } else {
+            humanScore = humanScore + 1;
+            computerScore = computerScore + 1;
+            return 'Tie! You both picked Scissors';
+        }
+}
+
+    for(let i=0; i<5; i++){
+        const humanChoice = getHumanChoice();
+        const computerChoice = getComputerChoice();
+        console.log(playRound(humanChoice, computerChoice));
+    }
+
+    if (humanScore > computerScore){
+        return 'You are the winner!';
+    } else if(humanScore < computerScore){
+        return 'Sorry! You lost';
     } else {
-        return 'Tie! You both picked Scissors';
+        return 'It\'s a tie!'
     }
 }
 
-let humanScore = 0;
-let computerScore = 0;
-
-const humanChoice = getHumanChoice();
-const computerChoice = getComputerChoice();
-
-console.log(playRound(humanChoice, computerChoice));
+console.log(playGame());
