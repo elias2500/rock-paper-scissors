@@ -14,6 +14,14 @@ function getHumanChoice(){
     return userChoice;
 }
 
+function playRound(humanChoice, computerChoice){
+    
+}
+
 let humanScore = 0;
 let computerScore = 0;
 
+const humanChoice = getComputerChoice();
+const computerChoice = getComputerChoice();
+
+playRound(humanChoice, computerChoice);
